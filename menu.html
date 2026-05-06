@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Pebble & Pour</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:  #F5EFE6;
+      --tan:    #E8D8C4;
+      --brown:  #6B4226;
+      --dark:   #2C1A0E;
+      --amber:  #C47E2B;
+      --white:  #FFFDF9;
+      --gray:   #7A6A5A;
+      --radius: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--dark); }
+    img  { max-width: 100%; display: block; }
+    a    { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); letter-spacing: 0.03em; }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--tan); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--amber); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(rgba(44,26,14,0.7), rgba(44,26,14,0.7)),
+        url('https://images.unsplash.com/photo-1481833761820-0509d3217039?w=1400&q=80') center/cover no-repeat;
+      text-align: center; padding: 5rem 2rem;
+      color: var(--cream);
+    }
+    .page-header .label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); font-weight: 700; margin-bottom: 0.8rem; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); }
+    .page-header p { color: var(--tan); margin-top: 0.8rem; font-size: 1rem; }
+
+    /* MENU LAYOUT */
+    .menu-wrapper { max-width: 1100px; margin: 0 auto; padding: 4rem 5%; }
+
+    /* TABS */
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.6rem 1.4rem; border-radius: 99px;
+      border: 2px solid var(--tan); background: transparent;
+      font-family: 'Lato', sans-serif; font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn:hover   { border-color: var(--amber); color: var(--amber); }
+    .tab-btn.active  { background: var(--amber); border-color: var(--amber); color: var(--dark); }
+
+    /* CATEGORY SECTION */
+    .menu-category { margin-bottom: 3.5rem; }
+    .category-title {
+      font-family: 'Playfair Display', serif; font-size: 1.7rem;
+      color: var(--brown); margin-bottom: 0.3rem;
+      border-bottom: 2px solid var(--tan); padding-bottom: 0.6rem;
+    }
+    .category-desc { color: var(--gray); font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .menu-card {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--cream); border-radius: var(--radius);
+      padding: 1.2rem; transition: box-shadow 0.2s;
+    }
+    .menu-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+    .menu-card img {
+      width: 80px; height: 80px; object-fit: cover;
+      border-radius: 6px; flex-shrink: 0;
+    }
+    .menu-card-info { flex: 1; }
+    .menu-card-info h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--dark); }
+    .menu-card-info p { color: var(--gray); font-size: 0.82rem; line-height: 1.6; margin-top: 0.3rem; }
+    .menu-card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+    .price { font-weight: 700; color: var(--brown); font-size: 1rem; }
+    .badge {
+      font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--amber); color: var(--dark); font-weight: 700;
+      padding: 0.2rem 0.55rem; border-radius: 99px;
+    }
+    .badge.vegan { background: #4CAF50; color: #fff; }
+
+    /* SPECIALS BAND */
+    .specials-band {
+      background: var(--dark); color: var(--cream);
+      padding: 3.5rem 5%; text-align: center;
+    }
+    .specials-band h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem; }
+    .specials-band p { color: var(--tan); max-width: 540px; margin: 0 auto 2rem; }
+    .specials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem; max-width: 900px; margin: 0 auto;
+    }
+    .special-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); padding: 1.4rem;
+      transition: border-color 0.2s;
+    }
+    .special-card:hover { border-color: var(--amber); }
+    .special-card .day { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); font-weight: 700; margin-bottom: 0.5rem; }
+    .special-card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .special-card p  { font-size: 0.82rem; color: var(--tan); }
+
+    /* DIETARY KEY */
+    .dietary-key {
+      background: var(--tan); padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .dietary-key h4 { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+    .key-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--dark); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); color: var(--tan);
+      padding: 3rem 5% 1.5rem;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 0.8rem; display: block; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.75; color: var(--gray); max-width: 280px; }
+    footer h4 { color: var(--cream); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.5rem; }
+    footer ul a { color: var(--gray); font-size: 0.85rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--amber); }
+    .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem; font-size: 0.78rem; color: var(--gray); text-align: center; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 0; position: absolute; top: 64px; left: 0; right: 0; background: var(--dark); padding: 1rem 5%; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      footer { grid-template-columns: 1fr; }
+      .items-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Pebble <span>&</span> Pour</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <p class="label">What We Brew & Bake</p>
+    <h1>Our Menu</h1>
+    <p>Everything crafted with care — sourced responsibly, made fresh daily.</p>
+  </div>
+
+  <div class="menu-wrapper">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showAll(this)">All</button>
+      <button class="tab-btn" onclick="filterCat('espresso', this)">Espresso</button>
+      <button class="tab-btn" onclick="filterCat('brew', this)">Brewed Coffee</button>
+      <button class="tab-btn" onclick="filterCat('cold', this)">Cold Drinks</button>
+      <button class="tab-btn" onclick="filterCat('tea', this)">Tea & Other</button>
+      <button class="tab-btn" onclick="filterCat('food', this)">Food</button>
+    </div>
+
+    <!-- ESPRESSO -->
+    <div class="menu-category" data-cat="espresso">
+      <h2 class="category-title">Espresso-Based</h2>
+      <p class="category-desc">Our house espresso is a blend of Colombian Huila and Ethiopian Yirgacheffe, dialed in fresh each morning.</p>
+      <div class="items-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=200&q=80" alt="Espresso"/>
+          <div class="menu-card-info">
+            <h3>Espresso</h3>
+            <p>A single or double shot of our house blend. Nutty, chocolatey, bright finish.</p>
+            <div class="menu-card-footer"><span class="price">$3.00 / $3.50</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=200&q=80" alt="Latte"/>
+          <div class="menu-card-info">
+            <h3>Latte</h3>
+            <p>Double espresso with silky steamed milk and a delicate rosetta pour. Available oat, almond, or whole.</p>
+            <div class="menu-card-footer"><span class="price">$5.50</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=200&q=80" alt="Cortado"/>
+          <div class="menu-card-info">
+            <h3>Cortado</h3>
+            <p>Equal parts espresso and steamed whole milk — concentrated, smooth, never bitter.</p>
+            <div class="menu-card-footer"><span class="price">$4.25</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1496318447583-f524534e9ce1?w=200&q=80" alt="Honey Lavender Latte"/>
+          <div class="menu-card-info">
+            <h3>Honey Lavender Latte</h3>
+            <p>House-made lavender syrup, local wildflower honey, oat milk. A seasonal signature.</p>
+            <div class="menu-card-footer"><span class="price">$6.50</span><span class="badge">Fan Fave</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=200&q=80" alt="Cappuccino"/>
+          <div class="menu-card-info">
+            <h3>Cappuccino</h3>
+            <p>Double espresso with thick, dry foam. Classic Italian style — small and intense.</p>
+            <div class="menu-card-footer"><span class="price">$4.75</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?w=200&q=80" alt="Americano"/>
+          <div class="menu-card-info">
+            <h3>Americano</h3>
+            <p>Two shots over hot water. A clean, bold cup that lets the espresso shine.</p>
+            <div class="menu-card-footer"><span class="price">$4.00</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BREWED -->
+    <div class="menu-category" data-cat="brew">
+      <h2 class="category-title">Brewed Coffee</h2>
+      <p class="category-desc">We brew to order with a Hario V60 or Chemex. Ask our baristas about today's single-origin.</p>
+      <div class="items-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200&q=80" alt="Pour Over"/>
+          <div class="menu-card-info">
+            <h3>Pour Over</h3>
+            <p>Single-origin, brewed to order using a Hario V60. Origin rotates seasonally — ask your barista today's pick.</p>
+            <div class="menu-card-footer"><span class="price">$5.75</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=200&q=80" alt="Drip Coffee"/>
+          <div class="menu-card-info">
+            <h3>Drip Coffee</h3>
+            <p>House blend, brewed fresh every 30 minutes. Consistent, comforting, always hot.</p>
+            <div class="menu-card-footer"><span class="price">$3.00</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLD -->
+    <div class="menu-category" data-cat="cold">
+      <h2 class="category-title">Cold Drinks</h2>
+      <p class="category-desc">Our cold brew steeps for 18 hours, and our iced lattes are made to order — never watered down.</p>
+      <div class="items-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&q=80" alt="Cold Brew"/>
+          <div class="menu-card-info">
+            <h3>Cold Brew</h3>
+            <p>Slow-steeped 18 hrs in filtered water. Smooth, naturally sweet, low acidity. Served over ice.</p>
+            <div class="menu-card-footer"><span class="price">$5.00</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=200&q=80" alt="Iced Latte"/>
+          <div class="menu-card-info">
+            <h3>Iced Latte</h3>
+            <p>Two shots of espresso, your choice of milk, poured over ice. A refreshing summer staple.</p>
+            <div class="menu-card-footer"><span class="price">$5.75</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=200&q=80" alt="Matcha Latte"/>
+          <div class="menu-card-info">
+            <h3>Iced Matcha Latte</h3>
+            <p>Ceremonial-grade Japanese matcha whisked with oat milk. Earthy, slightly sweet, beautiful green.</p>
+            <div class="menu-card-footer"><span class="price">$6.00</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEA -->
+    <div class="menu-category" data-cat="tea">
+      <h2 class="category-title">Tea & Other Drinks</h2>
+      <p class="category-desc">Loose-leaf teas, lemonades, and other non-coffee options for every preference.</p>
+      <div class="items-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&q=80" alt="Chai Latte"/>
+          <div class="menu-card-info">
+            <h3>Masala Chai Latte</h3>
+            <p>House-spiced chai concentrate with steamed oat milk. Warming, spiced, deeply satisfying.</p>
+            <div class="menu-card-footer"><span class="price">$5.50</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=200&q=80" alt="Hot Tea"/>
+          <div class="menu-card-info">
+            <h3>Hot Loose-Leaf Tea</h3>
+            <p>Rotating selection including Earl Grey, Chamomile, Darjeeling, and Peppermint. Steeping time noted on menu board.</p>
+            <div class="menu-card-footer"><span class="price">$3.75</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=200&q=80" alt="Lemonade"/>
+          <div class="menu-card-info">
+            <h3>House Lemonade</h3>
+            <p>Freshly squeezed lemon, cane sugar, sparkling water. Also available lavender or strawberry.</p>
+            <div class="menu-card-footer"><span class="price">$4.00</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOD -->
+    <div class="menu-category" data-cat="food">
+      <h2 class="category-title">Baked Goods & Food</h2>
+      <p class="category-desc">Baked fresh each morning by 6:30 AM. When we're out, we're out — come early!</p>
+      <div class="items-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=80" alt="Croissant"/>
+          <div class="menu-card-info">
+            <h3>Butter Croissant</h3>
+            <p>Laminated with local butter, shatteringly flaky. Available plain, almond-filled, or ham & gruyère.</p>
+            <div class="menu-card-footer"><span class="price">$4.50</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&q=80" alt="Scone"/>
+          <div class="menu-card-info">
+            <h3>Seasonal Scone</h3>
+            <p>Rotating flavor — this week: blueberry lemon zest. Dense, crumbly, pairs perfectly with coffee.</p>
+            <div class="menu-card-footer"><span class="price">$3.75</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1606101273945-50c5d4b82f14?w=200&q=80" alt="Banana Bread"/>
+          <div class="menu-card-info">
+            <h3>Banana Walnut Bread</h3>
+            <p>Moist, rich, studded with toasted walnuts. A slice of comfort with your morning cup.</p>
+            <div class="menu-card-footer"><span class="price">$3.50</span></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=200&q=80" alt="Avocado Toast"/>
+          <div class="menu-card-info">
+            <h3>Avocado Toast</h3>
+            <p>Sourdough from a local bakery, smashed avocado, everything bagel seasoning, chili flakes, lemon.</p>
+            <div class="menu-card-footer"><span class="price">$9.00</span><span class="badge vegan">Vegan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /menu-wrapper -->
+
+  <!-- SPECIALS BAND -->
+  <div class="specials-band">
+    <h2>Weekly Specials</h2>
+    <p>We rotate limited specials throughout the week — follow us on Instagram for announcements.</p>
+    <div class="specials-grid">
+      <div class="special-card">
+        <p class="day">Monday</p>
+        <h4>Oat Milk Monday</h4>
+        <p>Free oat milk upgrades on any drink</p>
+      </div>
+      <div class="special-card">
+        <p class="day">Wednesday</p>
+        <h4>Pour Over Wednesday</h4>
+        <p>$1 off any pour over — try the single-origin</p>
+      </div>
+      <div class="special-card">
+        <p class="day">Friday</p>
+        <h4>Pastry Happy Hour</h4>
+        <p>After 4 PM: 50% off remaining baked goods</p>
+      </div>
+      <div class="special-card">
+        <p class="day">Weekend</p>
+        <h4>Student Discount</h4>
+        <p>Show your student ID for 10% off your order</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIETARY KEY -->
+  <div class="dietary-key">
+    <h4>Dietary Key:</h4>
+    <div class="key-item"><span class="badge vegan" style="font-size:0.7rem">Vegan</span> Vegan-friendly</div>
+    <div class="key-item"><span class="badge" style="font-size:0.7rem">Fan Fave</span> Customer favorite</div>
+    <div class="key-item">🌾 Gluten-free options available — ask barista</div>
+    <div class="key-item">🥛 Alt milks: oat, almond, soy (+$0.75)</div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="nav-logo">Pebble <span style="color:var(--amber)">&</span> Pour</span>
+      <p>A specialty coffee shop serving Freehold, NJ and surrounding communities since 2019.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Yelp</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Pebble & Pour Coffee Co. · 142 W Main St, Freehold, NJ 07728</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function showAll(btn) {
+      document.querySelectorAll('.menu-category').forEach(c => c.style.display = '');
+      setActive(btn);
+    }
+
+    function filterCat(cat, btn) {
+      document.querySelectorAll('.menu-category').forEach(c => {
+        c.style.display = c.dataset.cat === cat ? '' : 'none';
+      });
+      setActive(btn);
+    }
+
+    function setActive(btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

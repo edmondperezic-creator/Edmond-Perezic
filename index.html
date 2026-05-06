@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pebble & Pour — Craft Coffee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== CSS Variables ===== */
+    :root {
+      --cream:   #F5EFE6;
+      --tan:     #E8D8C4;
+      --brown:   #6B4226;
+      --dark:    #2C1A0E;
+      --amber:   #C47E2B;
+      --white:   #FFFDF9;
+      --gray:    #7A6A5A;
+      --radius:  8px;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--dark); }
+    img  { max-width: 100%; display: block; }
+    a    { text-decoration: none; color: inherit; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+    .nav-logo span { color: var(--amber); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--tan); font-size: 0.9rem; letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 700;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--amber); }
+
+    /* ===== HAMBURGER (mobile) ===== */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 88vh;
+      background:
+        linear-gradient(rgba(44,26,14,0.55), rgba(44,26,14,0.55)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--amber); font-weight: 700; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      color: var(--cream); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: var(--amber); font-style: italic; }
+    .hero p {
+      color: var(--tan); max-width: 520px; line-height: 1.75;
+      font-size: 1.05rem; margin-bottom: 2.2rem;
+    }
+    .btn {
+      display: inline-block; padding: 0.85rem 2.2rem;
+      background: var(--amber); color: var(--dark);
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em;
+      text-transform: uppercase; border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: #d98c2e; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      border: 2px solid var(--cream); margin-left: 1rem;
+    }
+    .btn-outline:hover { background: var(--cream); color: var(--dark); }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section { padding: 5rem 5%; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--amber); font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--dark);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--gray); line-height: 1.8; max-width: 560px; }
+
+    /* ===== ABOUT (2 col) ===== */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto;
+    }
+    .about-img img {
+      border-radius: var(--radius);
+      height: 440px; width: 100%; object-fit: cover;
+      box-shadow: 8px 8px 0 var(--tan);
+    }
+    .about-text { max-width: 480px; }
+    .about-text p { color: var(--gray); line-height: 1.85; margin-bottom: 1rem; }
+    .about-stats {
+      display: flex; gap: 2rem; margin-top: 1.8rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--brown); font-weight: 700;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ===== FEATURES ===== */
+    .features { background: var(--white); }
+    .features-inner { max-width: 1100px; margin: 0 auto; }
+    .features-header { margin-bottom: 3rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: var(--cream); border-radius: var(--radius);
+      padding: 2rem; border-left: 4px solid var(--amber);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+    .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--dark); }
+    .card p  { color: var(--gray); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ===== MENU PREVIEW ===== */
+    .menu-preview { background: var(--dark); color: var(--cream); }
+    .menu-preview .section-title { color: var(--cream); }
+    .menu-preview .section-sub   { color: var(--tan); }
+    .menu-preview .section-label { color: var(--amber); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin-top: 2.5rem; max-width: 1100px; margin-left: auto; margin-right: auto;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.05); border-radius: var(--radius);
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+      transition: border-color 0.2s;
+    }
+    .menu-item:hover { border-color: var(--amber); }
+    .menu-item img { height: 160px; width: 100%; object-fit: cover; }
+    .menu-item-body { padding: 1rem; }
+    .menu-item-body h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .menu-item-body p  { font-size: 0.82rem; color: var(--tan); }
+    .menu-item-body .price { color: var(--amber); font-weight: 700; margin-top: 0.5rem; }
+    .menu-cta { text-align: center; margin-top: 2.5rem; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { background: var(--tan); }
+    .testimonials-inner { max-width: 1000px; margin: 0 auto; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem; margin-top: 2.5rem;
+    }
+    .testi {
+      background: var(--white); border-radius: var(--radius);
+      padding: 1.8rem; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .testi-stars { color: var(--amber); font-size: 1rem; margin-bottom: 0.8rem; }
+    .testi p { color: var(--gray); font-size: 0.9rem; line-height: 1.75; font-style: italic; }
+    .testi-author { margin-top: 1rem; font-weight: 700; font-size: 0.85rem; color: var(--brown); }
+
+    /* ===== HOURS BAND ===== */
+    .hours-band {
+      background: var(--amber); padding: 2.5rem 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 4rem; flex-wrap: wrap; text-align: center;
+    }
+    .hours-band h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--dark); }
+    .hours-band p  { color: var(--dark); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark); color: var(--tan);
+      padding: 3rem 5% 1.5rem;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 0.8rem; display: block; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.75; color: var(--gray); max-width: 280px; }
+    footer h4 { color: var(--cream); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.5rem; }
+    footer ul a { color: var(--gray); font-size: 0.85rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--amber); }
+    .footer-bottom {
+      grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1rem; font-size: 0.78rem; color: var(--gray); text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 0; position: absolute;
+        top: 64px; left: 0; right: 0; background: var(--dark); padding: 1rem 5%; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img img { height: 280px; }
+
+      footer { grid-template-columns: 1fr; }
+
+      .hours-band { gap: 2rem; }
+
+      .hero-buttons { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; }
+      .btn-outline { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="nav-logo">Pebble <span>&</span> Pour</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <p class="hero-eyebrow">Est. 2019 · Freehold, NJ</p>
+    <h1>Coffee Worth <em>Lingering</em> Over</h1>
+    <p>Specialty single-origin brews, house-baked pastries, and a warm corner of the world to call your own.</p>
+    <div class="hero-buttons">
+      <a href="menu.html" class="btn">View Our Menu</a>
+      <a href="contact.html" class="btn btn-outline">Find Us</a>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=800&q=80" alt="Barista crafting coffee"/>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Rooted in Craft,<br>Brewed with Care</h2>
+        <p>Pebble & Pour was born from a simple belief: that great coffee should be an experience, not just a habit. We source our beans directly from small farms in Colombia, Ethiopia, and Guatemala — building relationships that ensure quality at every step of the chain.</p>
+        <p>Every cup is hand-crafted to order by our team of trained baristas who are as passionate about extraction ratios as they are about your morning. No syrups disguising mediocre espresso here.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Origins</div></div>
+          <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Cups / Mo</div></div>
+          <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Google Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section features">
+    <div class="features-inner">
+      <div class="features-header">
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="section-title">More Than Just Coffee</h2>
+        <p class="section-sub">We're a gathering place for students, creatives, and neighbors who appreciate something done right.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">☕</div>
+          <h3>Single-Origin Beans</h3>
+          <p>We rotate seasonal microlot coffees and always tell you exactly where your cup came from — down to the farm and elevation.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🥐</div>
+          <h3>House-Baked Daily</h3>
+          <p>Our pastries are baked fresh each morning: croissants, scones, banana bread, and seasonal specials made from scratch.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📶</div>
+          <h3>Student-Friendly Space</h3>
+          <p>Fast Wi-Fi, ample outlets, and long tables designed for getting work done — or just relaxing with a good book.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌱</div>
+          <h3>Sustainable Practices</h3>
+          <p>Compostable cups, oat milk on tap, and direct trade sourcing. We care about the planet as much as your palate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU PREVIEW ===== -->
+  <section class="section menu-preview">
+    <p class="section-label">A Taste of What We Offer</p>
+    <h2 class="section-title" style="max-width:1100px;margin:0 auto 0.5rem;">Customer Favorites</h2>
+    <p class="section-sub" style="max-width:1100px;margin:0 auto;">From classic espresso to seasonal lattes — there's always something new to try.</p>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&q=80" alt="Cortado"/>
+        <div class="menu-item-body">
+          <h4>Cortado</h4>
+          <p>Equal parts espresso and steamed milk. Bold and smooth.</p>
+          <p class="price">$4.25</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="Cold Brew"/>
+        <div class="menu-item-body">
+          <h4>Cold Brew</h4>
+          <p>Slow-steeped 18 hrs. Smooth, low-acid, endlessly refreshing.</p>
+          <p class="price">$5.00</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1496318447583-f524534e9ce1?w=400&q=80" alt="Honey Lavender Latte"/>
+        <div class="menu-item-body">
+          <h4>Honey Lavender Latte</h4>
+          <p>House lavender syrup, local honey, oat milk. A crowd favorite.</p>
+          <p class="price">$6.50</p>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Pour Over"/>
+        <div class="menu-item-body">
+          <h4>Pour Over</h4>
+          <p>Single-origin, brewed to order with precise temperature control.</p>
+          <p class="price">$5.75</p>
+        </div>
+      </div>
+    </div>
+    <div class="menu-cta">
+      <a href="menu.html" class="btn">See Full Menu</a>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials">
+    <div class="testimonials-inner">
+      <p class="section-label">What People Are Saying</p>
+      <h2 class="section-title">Regulars Love It Here</h2>
+      <div class="testimonials-grid">
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <p>"I've tried every coffee shop in town and Pebble & Pour is on another level. The honey lavender latte alone is worth the trip."</p>
+          <p class="testi-author">— Maria T., Google Review</p>
+        </div>
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <p>"As a grad student, I practically live here. The Wi-Fi is fast, the atmosphere is calm, and the cold brew keeps me going."</p>
+          <p class="testi-author">— James K., Yelp Review</p>
+        </div>
+        <div class="testi">
+          <div class="testi-stars">★★★★★</div>
+          <p>"The baristas know their craft. They explained the Ethiopian single-origin to me like a sommelier. Incredible experience."</p>
+          <p class="testi-author">— Priya N., Google Review</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOURS BAND ===== -->
+  <div class="hours-band">
+    <div>
+      <h3>Mon – Fri</h3>
+      <p>7:00 AM – 8:00 PM</p>
+    </div>
+    <div>
+      <h3>Saturday</h3>
+      <p>8:00 AM – 9:00 PM</p>
+    </div>
+    <div>
+      <h3>Sunday</h3>
+      <p>9:00 AM – 6:00 PM</p>
+    </div>
+    <div>
+      <a href="contact.html" class="btn" style="background:var(--dark);color:var(--cream);">Get Directions</a>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-brand">
+      <span class="nav-logo">Pebble <span style="color:var(--amber)">&</span> Pour</span>
+      <p>A specialty coffee shop serving Freehold, NJ and surrounding communities since 2019. Quality in every cup.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Yelp</a></li>
+        <li><a href="#">Google Maps</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Pebble & Pour Coffee Co. · 142 W Main St, Freehold, NJ 07728
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
